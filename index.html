@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Víctor Campos Contreras - Experto EHS & Higiene Industrial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .custom-gradient {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans leading-normal">
+
+    <!-- Chosen Palette: Calma Profesional (Beige, Slate-800, Amber-600 para toques mineros) -->
+    <!-- Application Structure Plan: Se ha diseñado una estructura de Dashboard Ejecutivo. 
+         1. Hero: Identificación inmediata y registros legales (SEREMI/SERNAGEOMIN). 
+         2. Insights Rápidos: Métricas de carrera (años, sectores, proyectos). 
+         3. Explorador de Trayectoria: Secciones temáticas (IBM, CODELCO, Consultoría) que permiten ver la evolución desde lo operativo a lo corporativo. 
+         4. Centro de Proyectos: Un visualizador específico para las divisiones de CODELCO dada su alta complejidad técnica. 
+         5. Competencias & Certificaciones: Uso de gráficos para sintetizar el "tech stack" y cumplimiento normativo. 
+         Este flujo permite al usuario ir de lo general a lo específico sin perder el hilo de la especialización en EHS. -->
+    <!-- Visualization & Content Choices: 
+         - Gráfico de Radar: Para balancear las competencias clave (Gestión, Higiene, Auditoría, etc.). 
+         - Gráfico de Barras: Para mostrar la distribución de experiencia por industria.
+         - Tarjetas dinámicas: Para desglosar proyectos en CODELCO. 
+         - Se utiliza Chart.js sobre Canvas. NO se usa SVG ni Mermaid. JS maneja el filtrado de proyectos y navegación. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 py-4 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <span class="font-bold text-slate-900 tracking-tight">VACC <span class="text-amber-600">EHS Expert</span></span>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#perfil" class="hover:text-amber-600 transition">Perfil</a>
+                <a href="#experiencia" class="hover:text-amber-600 transition">Experiencia</a>
+                <a href="#proyectos" class="hover:text-amber-600 transition">Minería/Codelco</a>
+                <a href="#certificaciones" class="hover:text-amber-600 transition">Habilitaciones</a>
+            </div>
+            <a href="mailto:vandrescampos@gmail.com" class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm hover:bg-slate-700 transition">Contactar</a>
+        </div>
+    </nav>
+
+    <header id="perfil" class="py-16 md:py-24 custom-gradient border-b border-stone-200">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">Víctor Andrés Campos Contreras</h1>
+                <p class="text-xl text-slate-600 mb-8 font-light italic">Ingeniero en Prevención de Riesgos | Safety & Industrial Hygiene Specialist</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 max-w-2xl mx-auto">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-700">📜</div>
+                        <div class="text-left">
+                            <p class="text-xs text-slate-500 uppercase font-bold">Reg. SEREMI</p>
+                            <p class="font-mono text-sm">AM/P-3437</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700">⚒️</div>
+                        <div class="text-left">
+                            <p class="text-xs text-slate-500 uppercase font-bold">Reg. SERNAGEOMIN</p>
+                            <p class="font-mono text-sm">5398 P.B.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto mb-10">
+                    Más de 15 años de trayectoria liderando la gestión de Seguridad, Salud Ocupacional e Higiene Industrial en entornos de alta complejidad. Desde proyectos críticos de minería en CODELCO hasta la supervisión corporativa global en IBM Chile.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="p-4">
+                        <span class="block text-3xl font-bold text-slate-900">+15</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">Años Exp.</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="block text-3xl font-bold text-slate-900">4</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">Div. Codelco</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="block text-3xl font-bold text-slate-900">100%</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">Compliance</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="block text-3xl font-bold text-slate-900">2027</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">Licencia Vigente</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Análisis de Competencias y Sectores</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Esta sección visualiza el balance técnico de Víctor, destacando su fuerte inclinación hacia la higiene industrial y la gestión de contratistas en sectores críticos.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold mb-6 text-center">Ecosistema de Habilidades</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold mb-6 text-center">Trayectoria por Industrias (Años)</h3>
+                    <div class="chart-container">
+                        <canvas id="sectorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="mb-20">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 border-b border-stone-200 pb-6">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Trayectoria Profesional</h2>
+                    <p class="text-slate-600">Explore las etapas clave de su carrera desde el rol corporativo actual hasta sus inicios.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex space-x-2">
+                    <button onclick="filterExperience('all', event)" class="exp-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-white transition">Todos</button>
+                    <button onclick="filterExperience('corp', event)" class="exp-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-stone-200 hover:border-amber-500 transition">Corporativo</button>
+                    <button onclick="filterExperience('min', event)" class="exp-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-stone-200 hover:border-amber-500 transition">Minería</button>
+                </div>
+            </div>
+
+            <div id="experienceGrid" class="space-y-6">
+                <!-- IBM -->
+                <div class="exp-card corp bg-white p-6 rounded-2xl shadow-sm border-l-4 border-l-blue-500 transition-all card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 uppercase tracking-tight">Safety / Industrial Hygiene (IH) Specialist</h3>
+                            <p class="text-blue-600 font-bold">IBM Chile | 2021 - Presente</p>
+                        </div>
+                        <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-widest">Actual</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-700 text-sm">
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">▹</span>
+                            Lidera protocolos de seguridad e higiene bajo estándares globales y normativa chilena.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">▹</span>
+                            Auditoría sistemática a empresas contratistas en ejecución técnica y administrativa.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">▹</span>
+                            Gestión integral de acreditación para acceso a instalaciones y proyectos críticos.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CODELCO Era -->
+                <div class="exp-card min bg-white p-6 rounded-2xl shadow-sm border-l-4 border-l-amber-500 transition-all card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 uppercase tracking-tight">Jefe de Prevención / Líder SSO</h3>
+                            <p class="text-amber-700 font-bold">Empresa de Servicios (Mandante: CODELCO) | 2012 - 2021</p>
+                        </div>
+                        <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-widest">Estratégico</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">8 años de gestión continua en mantenimiento mayor de plantas críticas (Ácido Sulfúrico, Intercambiadores, Mampostería).</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs text-center border border-stone-200">SIGO</span>
+                        <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs text-center border border-stone-200">PESSO</span>
+                        <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs text-center border border-stone-200">RESSO</span>
+                        <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs text-center border border-stone-200">Acreditación</span>
+                    </div>
+                </div>
+
+                <!-- Consultoría -->
+                <div class="exp-card other bg-white p-6 rounded-2xl shadow-sm border-l-4 border-l-slate-300 transition-all card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 uppercase tracking-tight">Asesor Externo de Prevención</h3>
+                            <p class="text-slate-500 font-bold">Diversas Industrias | 2009 - 2012</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">Subcontratación para clientes como VTR, Cementos Melón, Polpaico, Lafarge, Motorola y Sony Ericsson.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="mb-20 py-12 bg-slate-900 rounded-3xl text-white px-8 md:px-16 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full -mr-32 -mt-32"></div>
+            <div class="relative z-10">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Especialización en Divisiones CODELCO</h2>
+                    <p class="text-slate-400">Detalle de intervenciones críticas y mantenimiento mayor liderado por el especialista.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:bg-slate-800 transition">
+                        <p class="text-amber-500 font-bold mb-2">D. EL SALVADOR</p>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li>• PAS Potrerillos (Mampostería)</li>
+                            <li>• Planta Tratamiento de Gases</li>
+                            <li>• Estanque de Efluentes V1121</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:bg-slate-800 transition">
+                        <p class="text-amber-500 font-bold mb-2">D. EL TENIENTE</p>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li>• Mantención Mecánica PLG N°1</li>
+                            <li>• Revestimiento Antiácido PLG N°2</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:bg-slate-800 transition">
+                        <p class="text-amber-500 font-bold mb-2">D. MINISTRO HALES</p>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li>• Torre de Absorción (Mampostería)</li>
+                            <li>• Reemplazo Demister y Relleno</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:bg-slate-800 transition">
+                        <p class="text-amber-500 font-bold mb-2">D. CHUQUICAMATA</p>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li>• Reparación Torre T-203</li>
+                            <li>• Planta de Ácido N°2</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificaciones" class="mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1">
+                    <h2 class="text-3xl font-bold mb-4">Habilitaciones & Formación Continua</h2>
+                    <p class="text-slate-600 mb-6">Víctor mantiene un estándar de actualización constante, integrando nuevas tecnologías (Power BI + IA) con normas de género y seguridad tradicionales.</p>
+                    <div class="bg-amber-50 p-6 rounded-2xl border border-amber-100">
+                        <p class="text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">Registro SERNAGEOMIN</p>
+                        <p class="text-xs text-amber-700 mb-4 italic">Clasificación P.B. habilitada para actividades en faenas mineras en todo el territorio nacional.</p>
+                        <div class="flex items-center space-x-2 text-amber-600">
+                            <span class="text-2xl">👷</span>
+                            <span class="font-bold text-lg">Reg. 5398</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-stone-100 shadow-sm flex items-center space-x-3">
+                            <span class="text-2xl">📊</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Auditor NCh 3262-2021</h4>
+                                <p class="text-xs text-slate-500">Istendencia - Feb 2025</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-stone-100 shadow-sm flex items-center space-x-3">
+                            <span class="text-2xl">🤖</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Power BI + IA</h4>
+                                <p class="text-xs text-slate-500">Daxus Latam - Nov 2025</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-stone-100 shadow-sm flex items-center space-x-3">
+                            <span class="text-2xl">🔍</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Investigación E-VITA</h4>
+                                <p class="text-xs text-slate-500">Dic 2024</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-stone-100 shadow-sm flex items-center space-x-3">
+                            <span class="text-2xl">🏥</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Protocolos Vigilancia</h4>
+                                <p class="text-xs text-slate-500">TMERT / PREXOR / PLANESI</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-slate-100 p-4 rounded-xl">
+                        <h4 class="font-bold text-xs uppercase text-slate-500 mb-4 tracking-widest">Stack Tecnológico de Gestión</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white rounded-full text-xs font-semibold shadow-sm">PREVEN (ACHS)</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-xs font-semibold shadow-sm">SIGO Codelco</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-xs font-semibold shadow-sm">AutoCAD</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-xs font-semibold shadow-sm">MS Project</span>
+                            <span class="px-3 py-1 bg-white rounded-full text-xs font-semibold shadow-sm">IBM Learning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-stone-200 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900">¿Listo para fortalecer su equipo EHS?</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8 mb-10">
+                <a href="tel:+56967797778" class="flex items-center text-slate-700 hover:text-amber-600 transition">
+                    <span class="mr-2">📞</span> +56 9 6779 7778
+                </a>
+                <a href="mailto:vandrescampos@gmail.com" class="flex items-center text-slate-700 hover:text-amber-600 transition">
+                    <span class="mr-2">📧</span> vandrescampos@gmail.com
+                </a>
+                <span class="flex items-center text-slate-500">
+                    <span class="mr-2">📍</span> Maipú, Santiago R.M.
+                </span>
+            </div>
+            <p class="text-xs text-stone-400 uppercase tracking-widest">Víctor Andrés Campos Contreras © 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuración de Gráficos
+        const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+        const sectorCtx = document.getElementById('sectorChart').getContext('2d');
+
+        new Chart(skillsCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Higiene Ind.', 'Seguridad Ind.', 'Sistemas de Gestión', 'Auditoría', 'Legislación', 'Investigación'],
+                datasets: [{
+                    label: 'Nivel de Dominio',
+                    data: [95, 90, 85, 90, 88, 92],
+                    backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                    borderColor: '#d97706',
+                    pointBackgroundColor: '#d97706',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        new Chart(sectorCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Minería Cobre', 'Corporativo/Tech', 'Consultoría', 'Manufactura', 'Servicios'],
+                datasets: [{
+                    label: 'Años de Trayectoria',
+                    data: [9, 3, 3, 1, 2],
+                    backgroundColor: ['#d97706', '#2563eb', '#94a3b8', '#10b981', '#6366f1'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { display: false }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Lógica de Filtrado de Experiencia (fix: receive event safely)
+        function filterExperience(category, evt) {
+            const cards = document.querySelectorAll('.exp-card');
+            const btns = document.querySelectorAll('.exp-btn');
+
+            // Actualizar botones
+            btns.forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+
+            const clicked = evt && (evt.currentTarget || evt.target) ? (evt.currentTarget || evt.target) : null;
+            if (clicked) {
+                clicked.classList.remove('bg-white', 'text-slate-600');
+                clicked.classList.add('bg-slate-800', 'text-white');
+            }
+
+            // Filtrar tarjetas
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else if (card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
